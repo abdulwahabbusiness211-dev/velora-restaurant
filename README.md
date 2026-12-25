@@ -23,3 +23,7 @@ This is a deployable storefront frontend, not the complete production ordering s
 - verified restaurant address, phone, opening hours, menu and prices.
 
 Do not publish real customer or payment data through client-side JavaScript. Store secrets only in server-side environment variables.
+
+
+## Restaurant OS connection
+The storefront reads its live menu from the VELORA workspace in Restaurant OS. Same-origin Vercel functions under `api/velora/` proxy requests server-side using encrypted environment variables. The integration secret is never exposed in browser code. Reservation requests are recorded in Restaurant OS for staff confirmation. Online order submission remains disabled until the owner confirms the menu and PKR prices.
