@@ -86,8 +86,19 @@
   <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
     <div class="cart-head"><div><span class="section-kicker">YOUR SELECTION</span><h3>Your bag <em id="cartHeadingCount">(0)</em></h3></div><button id="closeCart" class="close-cart" aria-label="Close bag">×</button></div>
     <div class="cart-items" id="cartItems"><p class="empty-cart">Your bag is waiting for something delicious.</p></div>
-    <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><strong id="subtotal">PKR 0</strong></div><button class="btn btn-gold btn-full" id="checkoutButton">Continue to checkout <span>↗</span></button><p class="form-status">Checkout is a preview only until a secure ordering and payment backend is connected.</p></div>
+    <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><strong id="subtotal">PKR 0</strong></div><button class="btn btn-gold btn-full" id="checkoutButton">Continue to checkout <span>↗</span></button><p class="form-status" id="checkoutAvailability">Checking live ordering availability…</p></div>
   </aside>
+  <dialog class="checkout-dialog" id="checkoutDialog" aria-labelledby="checkoutTitle">
+    <form id="checkoutForm" class="checkout-form">
+      <div class="checkout-heading"><div><span class="section-kicker">VELORA ONLINE ORDER</span><h3 id="checkoutTitle">Your details</h3></div><button type="button" id="closeCheckout" class="close-cart" aria-label="Close checkout">×</button></div>
+      <label>Your name<input name="name" required minlength="2" maxlength="100" placeholder="Full name"></label>
+      <label>Phone number<input name="phone" required type="tel" minlength="7" maxlength="40" placeholder="+92 3XX XXXXXXX"></label>
+      <label>Order type<select name="orderType" required><option value="TAKEAWAY">Takeaway</option><option value="DELIVERY">Delivery</option><option value="DINE_IN">Dine in</option></select></label>
+      <label>Notes<textarea name="notes" rows="3" maxlength="500" placeholder="Address or special instructions"></textarea></label>
+      <button class="btn btn-gold btn-full" type="submit">Send order request <span>↗</span></button>
+      <p class="form-status" id="checkoutStatus" role="status">No payment is collected online. The restaurant will confirm your request.</p>
+    </form>
+  </dialog>
   <script src="app.js"></script>
 </body>
 </html>
