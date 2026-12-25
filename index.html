@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="immersive.css">
 </head>
 <body>
-  <div class="grain"></div>
+  <div class="grain"></div><div class="cursor-glow" aria-hidden="true"></div><div class="intro-loader" id="introLoader"><div class="loader-mark">VELORA<span>.</span></div><div class="loader-line"><i></i></div><small>AN EXPERIENCE IN MOTION</small></div>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="VELORA home">VELORA<span>.</span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
@@ -24,12 +24,12 @@
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-image"></div>
+      <div class="hero-image"></div><canvas id="veloraScene" aria-label="Interactive animated gold sculpture"></canvas><div class="hero-orbit orbit-one">V / 01 <span>THE ART OF DINING</span></div><div class="hero-orbit orbit-two">SCULPTED FLAVOUR · EST. 2024</div>
       <div class="hero-shade"></div>
-      <div class="hero-content reveal">
-        <p class="eyebrow"><span></span> AN EXTRAORDINARY DINING EXPERIENCE</p>
-        <h1>Beyond the<br><em>ordinary.</em></h1>
-        <p class="hero-copy">A thoughtful expression of flavour, fire and feeling. Welcome to a table worth remembering.</p>
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> AN IMMERSIVE DINING EXPERIENCE</p>
+        <h1>Enter the<br><em>extraordinary.</em></h1>
+        <p class="hero-copy">A new dimension of dining. Where fire, flavour and form converge into an experience beyond the expected.</p>
         <div class="hero-actions"><a class="btn btn-gold" href="#menu">Explore the menu <span>↗</span></a><a class="text-link" href="#story">Discover VELORA</a></div>
       </div>
       <div class="hero-meta"><span>EST. MMXXIV</span><span>MULTAN · PAKISTAN</span><span>01 / 04</span></div>
@@ -72,7 +72,7 @@
         <h3>Request a reservation</h3><p class="form-note">Send a request and our team will confirm availability.</p>
         <div class="form-row"><label>Your name<input name="name" required placeholder="Full name"></label><label>Phone number<input name="phone" required type="tel" placeholder="+92 3XX XXXXXXX"></label></div>
         <div class="form-row"><label>Date<input name="date" type="date" required></label><label>Time<select name="time" required><option value="">Choose a time</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>9:00 PM</option><option>10:00 PM</option></select></label></div>
-        <label>Guests<select name="guests" required><option value="">Number of guests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option value="7">7+</option></select></label>
+        <label>Guests<select name="guests" required><option value="">Number of guests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></label>
         <label>Special request <textarea name="message" rows="3" placeholder="Anything we should know?"></textarea></label>
         <button class="btn btn-gold btn-full" type="submit">Request a table <span>↗</span></button>
         <p class="form-status" id="reservationStatus" role="status">Reservation requests are not transmitted yet. Connect the booking backend before accepting real reservations.</p>
@@ -86,8 +86,9 @@
   <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag" aria-hidden="true">
     <div class="cart-head"><div><span class="section-kicker">YOUR SELECTION</span><h3>Your bag <em id="cartHeadingCount">(0)</em></h3></div><button id="closeCart" class="close-cart" aria-label="Close bag">×</button></div>
     <div class="cart-items" id="cartItems"><p class="empty-cart">Your bag is waiting for something delicious.</p></div>
-    <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><strong id="subtotal">PKR 0</strong></div><button class="btn btn-gold btn-full" id="checkoutButton">Continue to checkout <span>↗</span></button><p class="form-status" id="checkoutAvailability">Checking live ordering availability…</p></div>
+    <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><strong id="subtotal">PKR 0</strong></div><button class="btn btn-gold btn-full" id="checkoutButton">Continue to checkout <span>↗</span></button><p class="form-status" id="checkoutAvailability">Connecting to VELORA operations…</p></div>
   </aside>
+
   <dialog class="checkout-dialog" id="checkoutDialog" aria-labelledby="checkoutTitle">
     <form id="checkoutForm" class="checkout-form">
       <div class="checkout-heading"><div><span class="section-kicker">VELORA ONLINE ORDER</span><h3 id="checkoutTitle">Your details</h3></div><button type="button" id="closeCheckout" class="close-cart" aria-label="Close checkout">×</button></div>
@@ -96,12 +97,9 @@
       <label>Order type<select name="orderType" required><option value="TAKEAWAY">Takeaway</option><option value="DELIVERY">Delivery</option><option value="DINE_IN">Dine in</option></select></label>
       <label>Notes<textarea name="notes" rows="3" maxlength="500" placeholder="Address or special instructions"></textarea></label>
       <button class="btn btn-gold btn-full" type="submit">Send order request <span>↗</span></button>
-      <p class="form-status" id="checkoutStatus" role="status">No payment is collected online. The restaurant will confirm your request.</p>
+      <p class="form-status" id="checkoutStatus" role="status">No online payment is collected. The VELORA team will confirm your request.</p>
     </form>
   </dialog>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="motion.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js"></script><script src="immersive.js"></script><script type="module" src="scene.js"></script>
 </body>
 </html>
